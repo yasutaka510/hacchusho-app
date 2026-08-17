@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>発注書作成</title>
+<meta name="theme-color" content="#b45309">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <h1>発注書作成</h1>
+  </header>
+
+  <main class="app-main">
+    <section class="field-group">
+      <label for="customerName">お客様名<span class="required">必須</span></label>
+      <input type="text" id="customerName" placeholder="例）〇〇株式会社" autocomplete="organization">
+      <p class="hint">「〇〇様　発注書」の形で発注書に転記されます</p>
+    </section>
+
+    <section class="field-group">
+      <label for="deliveryDay">定期納品曜日</label>
+      <input type="text" id="deliveryDay" placeholder="例）毎週火・木曜日">
+      <p class="hint">未入力の場合は空欄のまま出力されます</p>
+    </section>
+
+    <section id="itemsContainer" class="items-container" aria-label="発注商品明細"></section>
+
+    <button type="button" id="addItemBtn" class="btn btn-secondary">＋ 商品を追加</button>
+
+    <div id="statusMessage" class="status-message" role="alert" aria-live="polite"></div>
+  </main>
+
+  <footer class="action-bar">
+    <button type="button" id="generateBtn" class="btn btn-primary">発注書を作成</button>
+  </footer>
+</div>
+
+<script src="lib/exceljs.min.js"></script>
+<script src="js/order-builder.js"></script>
+<script src="js/share.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
